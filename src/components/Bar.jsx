@@ -11,7 +11,7 @@ import {
   X,
 } from 'lucide-react';
 
-export default function Sidebar({ activeItem, onItemClick }) {
+export default function Mysidebar({ activeItem, onItemClick }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (

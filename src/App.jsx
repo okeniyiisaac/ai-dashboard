@@ -6,7 +6,8 @@ import Playground from "./pages/Playground";
 import BillingPage from "./pages/Billing";
 import LogsPage from "./pages/Logs";
 import SettingsPage from "./pages/Settings";
-import Sidebar from "./components/sidebar";
+import Mysidebar from "./components/Bar";
+
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('Dashboard');
@@ -14,7 +15,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#0f172a]">
       {/* Sidebar */}
-      <Sidebar activeItem={currentPage} onItemClick={setCurrentPage} />
+    <Mysidebar activeItem={currentPage} onItemClick={setCurrentPage} />
       
       {/* Main Content Area */}
       <div className="md:ml-64">
