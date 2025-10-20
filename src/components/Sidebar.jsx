@@ -16,22 +16,22 @@ export default function Sidebar({ activeItem, onItemClick }) {
 
   return (
     <>
-      {/* Mobile Overlay */}
+      {/* ===== Overlay (Mobile only) ===== */}
       {isOpen && (
         <div
-          className='fixed inset-0 bg-black bg-opacity-50 z-30 md:hidden'
+          className="fixed inset-0 bg-black/50 z-30 md:hidden"
           onClick={() => setIsOpen(false)}
         />
       )}
 
-      {/* Sidebar - Always Fixed */}
+      {/* ===== Sidebar ===== */}
       <div
         className={`fixed h-screen w-64 bg-slate-900 border-r border-slate-800 flex flex-col z-40 transition-transform duration-300 overflow-y-auto ${
           isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
       >
-        {/* Logo / Brand */}
-        <div className="p-6 border-b border-slate-800 flex items-center justify-between flex-shrink-0">
+        {/* ===== Logo / Brand ===== */}
+        <div className="p-6 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-lg">A</span>
@@ -39,7 +39,7 @@ export default function Sidebar({ activeItem, onItemClick }) {
             <span className="text-white font-semibold text-xl">AI Analytics</span>
           </div>
 
-          {/* Close button for mobile */}
+          {/* Close (for mobile) */}
           <button
             onClick={() => setIsOpen(false)}
             className="md:hidden text-slate-400 hover:text-white"
@@ -48,7 +48,7 @@ export default function Sidebar({ activeItem, onItemClick }) {
           </button>
         </div>
 
-        {/* Navigation */}
+        {/* ===== Navigation ===== */}
         <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
           {[
             { label: 'Dashboard', icon: LayoutDashboard },
@@ -77,8 +77,8 @@ export default function Sidebar({ activeItem, onItemClick }) {
           ))}
         </nav>
 
-        {/* Footer / Profile */}
-        <div className="p-4 border-t border-slate-800 flex items-center gap-3 px-2 flex-shrink-0">
+        {/* ===== Footer ===== */}
+        <div className="p-4 border-t border-slate-800 flex items-center gap-3 flex-shrink-0">
           <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
             <span className="text-white text-sm font-semibold">SA</span>
           </div>
@@ -89,12 +89,12 @@ export default function Sidebar({ activeItem, onItemClick }) {
         </div>
       </div>
 
-      {/* Mobile Menu Button */}
+      {/* ===== Top-Right Hamburger Button ===== */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-50 md:hidden bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition-all"
+        className="fixed top-4 right-4 z-50 md:hidden bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 p-2.5 rounded-lg shadow-md transition-all"
       >
-        {isOpen ? <X size={24} /> : <Menu size={24} />}
+        {isOpen ? <X size={22} /> : <Menu size={22} />}
       </button>
     </>
   );

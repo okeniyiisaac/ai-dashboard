@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { Search, Filter, Download, AlertCircle, CheckCircle, XCircle, Info } from 'lucide-react';
+import {
+  Search,
+  Filter,
+  Download,
+  AlertCircle,
+  CheckCircle,
+  XCircle,
+  Info,
+} from 'lucide-react';
 
 export default function LogsPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -22,7 +30,7 @@ export default function LogsPage() {
   ];
 
   const getIcon = (type) => {
-    switch(type) {
+    switch (type) {
       case 'error': return <XCircle size={18} className="text-red-400" />;
       case 'success': return <CheckCircle size={18} className="text-green-400" />;
       case 'warning': return <AlertCircle size={18} className="text-yellow-400" />;
@@ -32,7 +40,7 @@ export default function LogsPage() {
   };
 
   const getRowColor = (type) => {
-    switch(type) {
+    switch (type) {
       case 'error': return 'border-l-4 border-red-500/50 hover:bg-red-950/20';
       case 'success': return 'border-l-4 border-green-500/50 hover:bg-green-950/20';
       case 'warning': return 'border-l-4 border-yellow-500/50 hover:bg-yellow-950/20';
@@ -41,27 +49,31 @@ export default function LogsPage() {
     }
   };
 
-  const filteredLogs = logs.filter(log => {
-    const matchesSearch = log.message.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         log.component.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesComponent = filterComponent === 'All' || log.component === filterComponent;
+  const filteredLogs = logs.filter((log) => {
+    const matchesSearch =
+      log.message.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      log.component.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesComponent =
+      filterComponent === 'All' || log.component === filterComponent;
     return matchesSearch && matchesComponent;
   });
 
   const components = ['All', 'Server', 'API', 'Authentication', 'Database'];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white p-8">
+    <div className="min-h-screen bg-slate-950 text-white px-4 py-8 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="mb-12">
-          <h1 className="text-5xl font-semibold mb-3 ">Logs</h1>
-          <p className="text-slate-400 text-lg">View your system logs.</p>
+        <div className="mb-8 text-center sm:text-left">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-3">Logs</h1>
+          <p className="text-slate-400 text-base sm:text-lg">
+            View and filter your system logs.
+          </p>
         </div>
 
         {/* Search and Filter */}
-        <div className="grid grid-cols-3 gap-4 mb-8">
-          <div className="col-span-2 relative">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <div className="sm:col-span-2 relative">
             <Search size={20} className="absolute left-4 top-3.5 text-slate-500" />
             <input
               type="text"
@@ -72,48 +84,56 @@ export default function LogsPage() {
             />
           </div>
           <div className="flex items-center gap-2">
-            <Filter size={20} className="text-slate-500" />
+            <Filter size={20} className="text-slate-500 hidden sm:block" />
             <select
               value={filterComponent}
               onChange={(e) => setFilterComponent(e.target.value)}
-              className="flex-1 bg-slate-800/50 border border-slate-700/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500/50 transition backdrop-blur-sm"
+              className="w-full bg-slate-800/50 border border-slate-700/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500/50 transition backdrop-blur-sm"
             >
-              {components.map(comp => (
-                <option key={comp} value={comp}>{comp}</option>
+              {components.map((comp) => (
+                <option key={comp} value={comp}>
+                  {comp}
+                </option>
               ))}
             </select>
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-8">
+        {/* Main Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Logs Section */}
-          <div className="col-span-2">
+          <div className="lg:col-span-2">
             {/* Logs Table */}
             <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="w-full">
+                <table className="w-full min-w-[600px]">
                   <thead>
                     <tr className="border-b border-slate-700/50 bg-slate-900/50">
-                      <th className="text-left py-5 px-6 text-slate-400 font-semibold text-sm uppercase tracking-wider">Date</th>
-                      <th className="text-left py-5 px-6 text-slate-400 font-semibold text-sm uppercase tracking-wider">Component</th>
-                      <th className="text-left py-5 px-6 text-slate-400 font-semibold text-sm uppercase tracking-wider">Message</th>
-                      <th className="text-center py-5 px-6 text-slate-400 font-semibold text-sm uppercase tracking-wider">Status</th>
+                      <th className="text-left py-4 px-4 sm:px-6 text-slate-400 font-semibold text-xs sm:text-sm uppercase tracking-wider">Date</th>
+                      <th className="text-left py-4 px-4 sm:px-6 text-slate-400 font-semibold text-xs sm:text-sm uppercase tracking-wider">Component</th>
+                      <th className="text-left py-4 px-4 sm:px-6 text-slate-400 font-semibold text-xs sm:text-sm uppercase tracking-wider">Message</th>
+                      <th className="text-center py-4 px-4 sm:px-6 text-slate-400 font-semibold text-xs sm:text-sm uppercase tracking-wider">Status</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-700/30">
                     {filteredLogs.map((log, idx) => (
-                      <tr key={idx} className={`transition ${getRowColor(log.type)} bg-slate-800/20 border-slate-700/30`}>
-                        <td className="py-5 px-6 text-slate-300 text-sm">
+                      <tr
+                        key={idx}
+                        className={`transition ${getRowColor(log.type)} bg-slate-800/20 border-slate-700/30`}
+                      >
+                        <td className="py-4 px-4 sm:px-6 text-slate-300 text-sm">
                           <div>{log.date}</div>
-                          <div className="text-xs text-slate-500 mt-1">{log.time}</div>
+                          <div className="text-xs text-slate-500 mt-1">
+                            {log.time}
+                          </div>
                         </td>
-                        <td className="py-5 px-6">
-                          <span className="bg-slate-700/50 text-slate-300 px-3 py-1 rounded-lg text-sm font-medium">
+                        <td className="py-4 px-4 sm:px-6">
+                          <span className="bg-slate-700/50 text-slate-300 px-3 py-1 rounded-lg text-xs sm:text-sm font-medium">
                             {log.component}
                           </span>
                         </td>
-                        <td className="py-5 px-6 text-slate-300">{log.message}</td>
-                        <td className="py-5 px-6 text-center">
+                        <td className="py-4 px-4 sm:px-6 text-slate-300 text-sm">{log.message}</td>
+                        <td className="py-4 px-4 sm:px-6 text-center">
                           <div className="flex items-center justify-center">
                             {getIcon(log.type)}
                           </div>
@@ -126,10 +146,15 @@ export default function LogsPage() {
             </div>
 
             {/* Pagination */}
-            <div className="flex items-center justify-between mt-6">
-              <p className="text-slate-400 text-sm">Showing {filteredLogs.length} of {logs.length} logs</p>
+            <div className="flex flex-col sm:flex-row items-center justify-between mt-6 gap-4">
+              <p className="text-slate-400 text-sm">
+                Showing {filteredLogs.length} of {logs.length} logs
+              </p>
               <div className="flex items-center gap-2">
-                <button className="px-4 py-2 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700/50 rounded-lg text-sm transition disabled:opacity-50" disabled>
+                <button
+                  className="px-4 py-2 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700/50 rounded-lg text-sm transition disabled:opacity-50"
+                  disabled
+                >
                   Previous
                 </button>
                 <span className="text-slate-400 text-sm">Page 1 of 5</span>
@@ -188,15 +213,20 @@ export default function LogsPage() {
               <h3 className="text-lg font-semibold mb-4">Billing History</h3>
               <div className="space-y-3">
                 {billingHistory.map((item, idx) => (
-                  <div key={idx} className="flex items-center justify-between p-3 bg-slate-900/50 rounded-lg border border-slate-700/30 hover:border-slate-600/30 transition cursor-pointer">
+                  <div
+                    key={idx}
+                    className="flex items-center justify-between p-3 bg-slate-900/50 rounded-lg border border-slate-700/30 hover:border-slate-600/30 transition cursor-pointer"
+                  >
                     <span className="text-sm text-slate-300">{item.date}</span>
-                    <span className="text-sm font-semibold text-white">{item.amount}</span>
+                    <span className="text-sm font-semibold text-white">
+                      {item.amount}
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Latest Activity */}
+            {/* System Status */}
             <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6">
               <h3 className="text-lg font-semibold mb-4">System Status</h3>
               <div className="space-y-3">
