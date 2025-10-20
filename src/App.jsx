@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Sidebar from "./components/sidebar";
 import Dashboard from "./pages/Dashboard";
 import UsersDashboard from "./pages/Users";
 import Models from "./pages/Models";
@@ -7,6 +6,7 @@ import Playground from "./pages/Playground";
 import BillingPage from "./pages/Billing";
 import LogsPage from "./pages/Logs";
 import SettingsPage from "./pages/Settings";
+import Sidebar from "./components/sidebar";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('Dashboard');
